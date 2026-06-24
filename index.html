@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-music" loop>
+        <source src="Mi Suerte.mp3" type="audio/mpeg">
+    </audio>
+    <div id="particle-background"></div>
+
+    <div id="lock-screen">
+        <div class="lock-card floating-card" id="lock-card-content">
+            <div class="flower-icon-static">🌸</div> <h2>Solo una pregunta...</h2>
+            <p class="question">¿Te acuerdas de cuál fue el primer regalo que te hice?</p>
+            <input type="text" id="password-input" placeholder="Escribe aquí..." autocomplete="off">
+            <button id="unlock-btn">Revelar</button>
+            <p id="error-msg">Mmm... inténtalo otra vez. Piensa en ese día... ✨</p>
+        </div>
+        <div id="light-bloom-animation" class="hidden-element"></div>
+    </div>
+
+    <div id="main-content" class="hidden">
+        
+        <section id="welcome-panel" class="discover-panel active-panel">
+            <div class="glass-container welcome-content">
+                <h1>Hola bonita mía...</h1>
+                <p>Quería decirte algo de una forma diferente...</p>
+                <button id="start-sequence-btn">Descubrir</button>
+            </div>
+        </section>
+
+        <section id="letter-panel" class="discover-panel hidden-element">
+            <div class="glass-container letter-content">
+                <div id="typewriter-text"></div>
+                <button id="show-gallery-btn" class="hidden-element">Ver Nuestros Momentos</button>
+            </div>
+        </section>
+
+        <section id="gallery-panel" class="discover-panel hidden-element">
+            <div class="glass-container gallery-content">
+                <h3>Nuestros Momentos</h3>
+                <p class="gallery-subtitle">Toca cada tarjeta para girarla</p>
+                
+                <div class="grid-container">
+    <div class="memory-card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="./f2.jpeg" alt="Aquel Día" class="card-img">
+            </div>
+            <div class="card-back">
+                <p>La primera foto que tenemos juntos. Quién me diría a mí en lo importante que te ibas a volver después de esto.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="memory-card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="./f1.jpeg" alt="Tu Sonrisa" class="card-img">
+            </div>
+            <div class="card-back">
+                <p>Verte sonreír se ha convertido en mi parte favorita del día. Alegras a todas las personas tu alrededor, pero sobretodo a mí.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="memory-card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="./f3.jpeg" alt="Lo que Viene" class="card-img">
+            </div>
+            <div class="card-back">
+                <p>Tengo muchas ganas de seguir compartiendo planes y momentos inolvidables contigo. Gracias por darme la oportunidad de estar a tu lado y apoyarte en tu día a día. Te quiero muchísimo.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p class="more-photos-note">PD: Haciendo esto me he dado cuenta de que nos faltan fotos juntos por favor... ¡Hay que hacerse muchísimas mássss!</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Tonos de cielo vibrante, cinematográfico y limpio */
+    --bg-sky-top: #4facfe;     /* Azul cielo brillante */
+    --bg-sky-bottom: #00f2fe;  /* Cian luminoso */
+    
+    /* Efecto cristal (Glassmorphism) adaptado a fondos claros */
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: rgba(0, 100, 200, 0.2);
+    
+    /* Textos y acentos */
+    --text-dark: #0d3b66;      /* Azul marino profundo para que se lea perfecto */
+    --text-light: #ffffff;
+    --accent-color: #ff6b81;   /* Un tono coral/rosa suave que contrasta precioso con el azul */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Un gradiente diagonal dinámico que simula un cielo espectacular */
+    background: linear-gradient(135deg, var(--bg-sky-top), var(--bg-sky-bottom));
+    background-attachment: fixed;
+    color: var(--text-dark);
+    min-height: 100vh;
+    min-height: 100dvh; /* Mejor soporte en móviles con barra de navegación */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Partículas luminosas (como motas de luz solar) */
+#particle-background {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; overflow: hidden;
+}
+
+.light-particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    opacity: 0.6;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(105vh) scale(0); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* Pantalla de Desbloqueo */
+#lock-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 20; transition: opacity 0.8s ease; padding: 20px;
+}
+
+/* La tarjeta ahora levita suavemente para no ser sosa */
+.floating-card {
+    animation: levitate 4s ease-in-out infinite;
+}
+/* Pausa la animación cuando se está procesando para evitar conflictos con transform */
+.floating-card.unlocking {
+    animation-play-state: paused;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+@keyframes levitate {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+.lock-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 40px 30px;
+    border-radius: 30px;
+    width: 100%; max-width: 360px;
+    text-align: center;
+    box-shadow: 0 20px 40px var(--glass-shadow);
+}
+
+.flower-icon-static { font-size: 3.5rem; margin-bottom: 15px; text-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.lock-card h2 { font-size: 1.6rem; color: var(--text-dark); margin-bottom: 10px; }
+.question { font-size: 1.1rem; color: #1e5285; margin-bottom: 25px; font-weight: 500; }
+
+#password-input {
+    width: 100%; padding: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--text-dark);
+    font-size: 1.1rem; text-align: center; margin-bottom: 20px;
+    outline: none; transition: all 0.3s;
+}
+
+#password-input::placeholder { color: rgba(13, 59, 102, 0.5); }
+#password-input:focus { background: rgba(255, 255, 255, 0.9); border-color: var(--text-light); box-shadow: 0 0 15px rgba(255, 255, 255, 0.5); }
+
+/* Botón llamativo y vivo */
+#unlock-btn, #start-sequence-btn, #show-gallery-btn {
+    width: 100%; padding: 15px;
+    background: var(--accent-color);
+    color: white; border: none; border-radius: 15px;
+    font-size: 1.1rem; font-weight: bold; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 107, 129, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    -webkit-tap-highlight-color: transparent; /* Quita el flash azul en móvil */
+    touch-action: manipulation;
+    user-select: none;
+}
+
+#unlock-btn:hover, #start-sequence-btn:hover, #show-gallery-btn:hover {
+    background: #ff8595;
+    box-shadow: 0 12px 28px rgba(255, 107, 129, 0.55);
+    transform: translateY(-2px);
+}
+
+#unlock-btn:active, #start-sequence-btn:active, #show-gallery-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3);
+}
+#error-msg { color: #e63946; font-size: 0.95rem; margin-top: 15px; opacity: 0; font-weight: 600; transition: opacity 0.3s; }
+
+/* Transición mágica al acertar (Un destello de luz expansivo) */
+#light-bloom-animation {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 150vw; height: 150vh;
+    background: radial-gradient(circle, #ffffff 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%; z-index: 30; opacity: 0;
+    transition: transform 1s ease-out, opacity 0.8s ease-in-out;
+    pointer-events: none;
+}
+#light-bloom-animation.bloom { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+/* Contenedores principales */
+#main-content {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    padding-bottom: 40px; /* Espacio extra al fondo en móvil */
+    z-index: 2;
+}
+#main-content.hidden { display: none; }
+
+.glass-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    padding: 35px 25px; border-radius: 30px;
+    box-shadow: 0 15px 35px var(--glass-shadow);
+    text-align: center; margin-bottom: 20px;
+}
+
+.discover-panel { transition: opacity 1s ease, transform 1s ease; position: relative; width: 100%; }
+.hidden-element { display: none !important; }
+.discover-panel.hidden-panel { opacity: 0; transform: translateY(20px); position: absolute; visibility: hidden; }
+.discover-panel.active-panel { opacity: 1; transform: translateY(0); visibility: visible; position: relative; }
+
+/* Tipografía de la carta */
+.welcome-content h1 { font-size: 2.2rem; color: var(--text-dark); margin-bottom: 10px; }
+.welcome-content p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; }
+
+#typewriter-text {
+    font-size: 1.15rem; line-height: 1.7; text-align: left;
+    white-space: pre-wrap; font-weight: 500; color: var(--text-dark); margin-bottom: 20px;
+}
+
+/* Tarjetas (Flip Cards) rediseñadas para verse genial sobre luz */
+.gallery-content h3 { font-size: 1.5rem; margin-bottom: 5px; }
+.gallery-subtitle { font-size: 0.95rem; opacity: 0.8; margin-bottom: 20px; }
+.grid-container { display: flex; flex-direction: column; gap: 20px; }
+.memory-card {
+    background-color: transparent;
+    width: 100%;
+    /* Formato portrait (3:4) para fotos verticales — se adapta al ancho disponible */
+    aspect-ratio: 3 / 4;
+    height: auto;
+    perspective: 1000px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+/* El card-inner ocupa exactamente el mismo espacio que .memory-card */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+.memory-card.flipped .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+.card-front {
+    background: rgba(255,255,255,0.6);
+    border: 2px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    padding: 0; /* Sin padding para que la foto ocupe todo */
+}
+.placeholder-img-container { font-size: 2.2rem; }
+.card-back { background: var(--accent-color); color: white; border: 2px solid white; transform: rotateY(180deg); font-size: 1.05rem; line-height: 1.6; font-weight: 500; }
+
+/* Media query para pantallas muy pequeñas */
+@media (max-width: 380px) {
+    .lock-card { padding: 30px 20px; }
+    .lock-card h2 { font-size: 1.3rem; }
+    .question { font-size: 1rem; }
+    .welcome-content h1 { font-size: 1.8rem; }
+    .welcome-content p { font-size: 1rem; }
+    #typewriter-text { font-size: 1.05rem; }
+    .glass-container { padding: 25px 18px; }
+}
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* Centra en la parte superior, donde suele estar la cara */
+    display: block;
+    border-radius: 18px;
+}
+
+/* Mensajito final pidiendo fotos */
+.more-photos-note {
+    margin-top: 25px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    opacity: 0.85;
+    font-style: italic;
+}
